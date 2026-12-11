@@ -1,7 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sipartners.com.mx/</loc></url>
-  <url><loc>https://sipartners.com.mx/sip.html</loc></url>
-  <url><loc>https://sipartners.com.mx/sip-wealth.html</loc></url>
-  <url><loc>https://sipartners.com.mx/consulting/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://sipartners.com.mx/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://sipartners.com.mx/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sipartners.com.mx/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sipartners.com.mx/"/>
+  </url>
+  <url>
+    <loc>https://sipartners.com.mx/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://sipartners.com.mx/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sipartners.com.mx/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sipartners.com.mx/"/>
+  </url>
+  <url>
+    <loc>https://sipartners.com.mx/sip.html</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://sipartners.com.mx/sip.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sipartners.com.mx/en/sip.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sipartners.com.mx/sip.html"/>
+  </url>
+  <url>
+    <loc>https://sipartners.com.mx/en/sip.html</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://sipartners.com.mx/sip.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sipartners.com.mx/en/sip.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sipartners.com.mx/sip.html"/>
+  </url>
+  <url>
+    <loc>https://sipartners.com.mx/sip-wealth.html</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://sipartners.com.mx/sip-wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sipartners.com.mx/en/sip-wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sipartners.com.mx/sip-wealth.html"/>
+  </url>
+  <url>
+    <loc>https://sipartners.com.mx/en/sip-wealth.html</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://sipartners.com.mx/sip-wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sipartners.com.mx/en/sip-wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sipartners.com.mx/sip-wealth.html"/>
+  </url>
+  <url>
+    <loc>https://sipartners.com.mx/consulting/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://sipartners.com.mx/consulting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sipartners.com.mx/consulting/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sipartners.com.mx/consulting/"/>
+  </url>
+  <url>
+    <loc>https://sipartners.com.mx/consulting/en</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://sipartners.com.mx/consulting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sipartners.com.mx/consulting/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sipartners.com.mx/consulting/"/>
+  </url>
 </urlset>

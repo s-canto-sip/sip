@@ -1,34 +1,69 @@
 import { SIP_LOGO_PATHS, SIP_LOGO_VIEWBOX } from "@/lib/sip-logo";
+import { MAIN_SITE, type Lang } from "@/lib/i18n";
 
-// Same four columns as the footer of sipartners.com.mx, in this unit's colors.
-const COLUMNS: { title: string; links: [string, string][] }[] = [
-  {
-    title: "Personas",
-    links: [
-      ["SIP", "/sip.html"],
-      ["SIP Wealth", "/sip-wealth.html"],
-      ["Escríbenos", "/#contacto"],
-    ],
-  },
-  {
-    title: "Empresas",
-    links: [
-      ["Finanzas estratégicas", "/consulting/"],
-      ["¿Qué es un CFO fraccional?", "/consulting/que-es-un-cfo-fraccional"],
-      ["Solicitar diagnóstico", "/consulting/#contacto"],
-    ],
-  },
-  {
-    title: "Contacto",
-    links: [
-      ["contacto@sipartners.com.mx", "mailto:contacto@sipartners.com.mx"],
-      ["investments@sipartners.com.mx", "mailto:investments@sipartners.com.mx"],
-      ["consulting@sipartners.com.mx", "mailto:consulting@sipartners.com.mx"],
-    ],
-  },
+const CONTACT: [string, string][] = [
+  ["contacto@sipartners.com.mx", "mailto:contacto@sipartners.com.mx"],
+  ["investments@sipartners.com.mx", "mailto:investments@sipartners.com.mx"],
+  ["consulting@sipartners.com.mx", "mailto:consulting@sipartners.com.mx"],
 ];
 
-export function Footer() {
+// Same four columns as the footer of sipartners.com.mx, in this unit's colors.
+// El artículo "¿Qué es un CFO fraccional?" solo existe en español: no va en el pie en inglés.
+const COLUMNS: Record<Lang, { title: string; links: [string, string][] }[]> = {
+  es: [
+    {
+      title: "Personas",
+      links: [
+        ["SIP", MAIN_SITE.es.sip],
+        ["SIP Wealth", MAIN_SITE.es.wealth],
+        ["Escríbenos", "/#contacto"],
+      ],
+    },
+    {
+      title: "Empresas",
+      links: [
+        ["Finanzas estratégicas", "/consulting/"],
+        ["¿Qué es un CFO fraccional?", "/consulting/que-es-un-cfo-fraccional"],
+        ["Solicitar diagnóstico", "/consulting/#contacto"],
+      ],
+    },
+    { title: "Contacto", links: CONTACT },
+  ],
+  en: [
+    {
+      title: "Individuals",
+      links: [
+        ["SIP", MAIN_SITE.en.sip],
+        ["SIP Wealth", MAIN_SITE.en.wealth],
+        ["Write to us", "/en/#contacto"],
+      ],
+    },
+    {
+      title: "Companies",
+      links: [
+        ["Strategic finance", "/consulting/en"],
+        ["Request a diagnosis", "/consulting/en#contacto"],
+      ],
+    },
+    { title: "Contact", links: CONTACT },
+  ],
+};
+
+const T = {
+  es: {
+    tagline: "Finanzas estratégicas para empresas que escalan.",
+    footer: "Pie de página",
+    rights: "© 2026 Simple Investment Partners · SIP, SIP Wealth y SIP Consulting · Todos los derechos reservados.",
+  },
+  en: {
+    tagline: "Strategic finance for companies that scale.",
+    footer: "Footer",
+    rights: "© 2026 Simple Investment Partners · SIP, SIP Wealth and SIP Consulting · All rights reserved.",
+  },
+};
+
+export function Footer({ lang = "es" }: { lang?: Lang }) {
+  const t = T[lang];
   return (
     <footer className="footer">
       <div className="wrap">
@@ -42,10 +77,10 @@ export function Footer() {
               </svg>
               <span className="brand-unit">Consulting</span>
             </div>
-            <p>Finanzas estratégicas para empresas que escalan.</p>
+            <p>{t.tagline}</p>
           </div>
-          <nav className="footer-nav" aria-label="Pie de página">
-            {COLUMNS.map((col) => (
+          <nav className="footer-nav" aria-label={t.footer}>
+            {COLUMNS[lang].map((col) => (
               <div key={col.title}>
                 <h2>{col.title}</h2>
                 {col.links.map(([label, href]) => (
@@ -57,10 +92,7 @@ export function Footer() {
             ))}
           </nav>
         </div>
-        <p className="footer-bottom">
-          © 2026 Simple Investment Partners · SIP, SIP Wealth y SIP Consulting · Todos los derechos
-          reservados.
-        </p>
+        <p className="footer-bottom">{t.rights}</p>
       </div>
     </footer>
   );

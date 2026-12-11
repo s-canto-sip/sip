@@ -7,7 +7,7 @@ const END = 620;
 const week = (n: number) => TODAY + ((END - TODAY) * n) / 13;
 const BASE_PATH = `M${TODAY},214 C360,194 480,170 ${END},140`;
 
-export function Forecast({ className = "" }: { className?: string }) {
+export function Forecast({ className = "", today = "hoy", weekLabel = "s" }: { className?: string; today?: string; weekLabel?: string }) {
   return (
     <div className={`fviz ${className}`} aria-hidden="true">
       <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet">
@@ -21,7 +21,7 @@ export function Forecast({ className = "" }: { className?: string }) {
         <g className="ffade" style={{ animationDelay: "1.1s" }}>
           <line className="ftoday" x1={TODAY} y1={34} x2={TODAY} y2={370} />
           <text className="flabel" x={TODAY} y={24} textAnchor="middle">
-            [ hoy ]
+            [ {today} ]
           </text>
         </g>
 
@@ -35,10 +35,10 @@ export function Forecast({ className = "" }: { className?: string }) {
         </circle>
 
         <g className="ffade" style={{ animationDelay: "2.2s" }}>
-          <text className="flabel" x={20} y={394}>s-8</text>
+          <text className="flabel" x={20} y={394}>{weekLabel}-8</text>
           {[4, 8, 13].map((n) => (
             <text key={n} className="flabel" x={week(n)} y={394} textAnchor={n === 13 ? "end" : "middle"}>
-              s+{n}
+              {weekLabel}+{n}
             </text>
           ))}
         </g>
