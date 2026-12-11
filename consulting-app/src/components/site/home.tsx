@@ -14,7 +14,7 @@ import { MAIN_SITE, PAGE_URLS, type Lang } from "@/lib/i18n";
 // Built from the same pieces as sipartners.com.mx (css/site.css, mirrored in ./site.css),
 // so both sites share widths, type, spacing and components; mint is this unit's color.
 // Each section has its own shape (quotes, before/after, timeline, cards, mosaic) in ./consulting.css.
-// La misma página sirve /consulting/ (español) y /consulting/en (inglés): los textos van en COPY.
+// La misma página sirve /consulting/ (español) y /consulting/en/ (inglés): los textos van en COPY.
 
 type Step = { h: string; p: string; when?: string; later?: boolean };
 

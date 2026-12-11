@@ -39,13 +39,13 @@
   <url>
     <loc>https://sipartners.com.mx/consulting/</loc>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://sipartners.com.mx/consulting/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sipartners.com.mx/consulting/en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sipartners.com.mx/consulting/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sipartners.com.mx/consulting/"/>
   </url>
   <url>
-    <loc>https://sipartners.com.mx/consulting/en</loc>
+    <loc>https://sipartners.com.mx/consulting/en/</loc>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://sipartners.com.mx/consulting/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sipartners.com.mx/consulting/en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sipartners.com.mx/consulting/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sipartners.com.mx/consulting/"/>
   </url>
 </urlset>

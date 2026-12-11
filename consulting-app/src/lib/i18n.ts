@@ -5,11 +5,11 @@ export type Lang = "es" | "en";
 export const SITE_URL = "https://sipartners.com.mx";
 export const PAGE_URLS: Record<Lang, string> = {
   es: `${SITE_URL}/consulting/`,
-  en: `${SITE_URL}/consulting/en`,
+  en: `${SITE_URL}/consulting/en/`,
 };
 
 // Rutas del sitio principal (páginas estáticas) en cada idioma.
 export const MAIN_SITE: Record<Lang, { home: string; sip: string; wealth: string; consulting: string }> = {
   es: { home: "/", sip: "/sip.html", wealth: "/sip-wealth.html", consulting: "/consulting/" },
-  en: { home: "/en/", sip: "/en/sip.html", wealth: "/en/sip-wealth.html", consulting: "/consulting/en" },
+  en: { home: "/en/", sip: "/en/sip.html", wealth: "/en/sip-wealth.html", consulting: "/consulting/en/" },
 };

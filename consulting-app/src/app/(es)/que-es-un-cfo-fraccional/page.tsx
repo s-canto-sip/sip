@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
 
-const PAGE_URL = "https://sipartners.com.mx/consulting/que-es-un-cfo-fraccional";
+const PAGE_URL = "https://sipartners.com.mx/consulting/que-es-un-cfo-fraccional/";
 const HEADLINE = "¿Qué es un CFO fraccional?";
 const DESCRIPTION =
   "Un CFO fraccional es un director de finanzas con experiencia que se hace cargo de los números de tu empresa solo el tiempo que hace falta. Qué hace, en qué se diferencia de tu contador y cuándo conviene.";
