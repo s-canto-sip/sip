@@ -1,22 +1,29 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Urbanist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./site.css";
 import "./consulting.css";
 
 // Una sola familia en todo el sitio, como sipartners.com.mx: Urbanist en títulos, texto y números.
-const urbanist = Urbanist({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+// Las fuentes viven en ./fonts (subconjunto latin de Google Fonts) para que el build
+// no dependa de descargar nada de Google: el 2026-11-20 una falla de esa descarga
+// detuvo la publicación.
+const urbanist = localFont({
+  src: "./fonts/urbanist-latin.woff2",
+  weight: "300 700",
+  style: "normal",
   variable: "--font-urbanist",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const jbMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400"],
+const jbMono = localFont({
+  src: "./fonts/jetbrains-mono-400-latin.woff2",
+  weight: "400",
+  style: "normal",
   variable: "--font-jbmono",
   display: "swap",
+  fallback: ["ui-monospace", "monospace"],
 });
 
 const siteUrl = "https://sipartners.com.mx";
