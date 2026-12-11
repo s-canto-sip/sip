@@ -20,7 +20,7 @@
     viaMail: 'Send by email',
     pick: "Pick an option and we'll tell you which team will help you.",
     served: 'You will work with ',
-    units: { sip: ['SIP', 'sip.html'], wealth: ['SIP Wealth', 'sip-wealth.html'], consulting: ['SIP Consulting', '../consulting/en'] }
+    units: { sip: ['SIP', 'sip.html'], wealth: ['SIP Wealth', 'sip-wealth.html'], consulting: ['SIP Consulting', '../consulting/en/'] }
   } : {
     subject: 'Contacto desde sipartners.com.mx',
     hello: 'Hola, vengo de sipartners.com.mx',

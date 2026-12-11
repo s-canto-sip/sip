@@ -5,7 +5,7 @@ import "../globals.css";
 import "../site.css";
 import "../consulting.css";
 
-// Plantilla raíz en inglés (/consulting/en). La de español está en (es).
+// Plantilla raíz en inglés (/consulting/en/). La de español está en (es).
 const title = "Strategic finance and fractional CFO in Mexico | SIP·Consulting";
 const description =
   "The finance team your company can finally have: financial statements, cash, projections and budget, on a monthly plan. SIP Consulting, by Simple Investment Partners.";

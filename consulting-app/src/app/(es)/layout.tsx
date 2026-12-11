@@ -6,7 +6,7 @@ import "../site.css";
 import "../consulting.css";
 
 // Consulting tiene dos plantillas raíz: esta (español, /consulting/) y la de (en) (inglés,
-// /consulting/en). Así cada una lleva su <html lang> correcto.
+// /consulting/en/). Así cada una lleva su <html lang> correcto.
 const title = "Finanzas estratégicas y CFO fraccional en México | SIP·Consulting";
 const shareImage = "/consulting/og.png";
 

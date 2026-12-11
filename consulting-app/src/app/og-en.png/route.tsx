@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 const size = { width: 1200, height: 630 };
 
-// Tarjeta para compartir de /consulting/en (misma que og.png, en inglés).
+// Tarjeta para compartir de /consulting/en/ (misma que og.png, en inglés).
 // Con extensión .png: GitHub Pages sirve los archivos sin extensión como binario genérico,
 // y WhatsApp o LinkedIn pueden no mostrar la vista previa.
 // 100% del tráfico llega por link compartido — esta tarjeta ES el primer contacto.

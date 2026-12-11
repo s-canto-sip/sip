@@ -23,7 +23,7 @@ const COLUMNS: Record<Lang, { title: string; links: [string, string][] }[]> = {
       title: "Empresas",
       links: [
         ["Finanzas estratégicas", "/consulting/"],
-        ["¿Qué es un CFO fraccional?", "/consulting/que-es-un-cfo-fraccional"],
+        ["¿Qué es un CFO fraccional?", "/consulting/que-es-un-cfo-fraccional/"],
         ["Solicitar diagnóstico", "/consulting/#contacto"],
       ],
     },
@@ -41,8 +41,8 @@ const COLUMNS: Record<Lang, { title: string; links: [string, string][] }[]> = {
     {
       title: "Companies",
       links: [
-        ["Strategic finance", "/consulting/en"],
-        ["Request a diagnosis", "/consulting/en#contacto"],
+        ["Strategic finance", "/consulting/en/"],
+        ["Request a diagnosis", "/consulting/en/#contacto"],
       ],
     },
     { title: "Contact", links: CONTACT },
