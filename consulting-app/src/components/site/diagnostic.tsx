@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { WHATSAPP, contactLink } from "@/lib/contact";
+import type { Lang } from "@/lib/i18n";
 
 // "Tu caso en un minuto": la misma mecánica que "Ubica tu nivel" en la página de SIP.
 // Una pregunta a la vez; al final dice por dónde empezaríamos y abre WhatsApp con el caso
@@ -10,7 +11,7 @@ import { WHATSAPP, contactLink } from "@/lib/contact";
 type Option = { label: string; line: string; start?: string };
 type Question = { key: string; q: string; hint?: string; options: Option[] };
 
-const QUESTIONS: Question[] = [
+const QUESTIONS_ES: Question[] = [
   {
     key: "dolor",
     q: "¿Qué te preocupa más hoy?",
@@ -63,7 +64,7 @@ const QUESTIONS: Question[] = [
   },
 ];
 
-const STARTS: Record<string, { title: string; why: string }> = {
+const STARTS_ES: Record<string, { title: string; why: string }> = {
   caja: {
     title: "Efectivo y pronóstico de caja",
     why: "Armamos el pronóstico de las próximas semanas para que veas venir los meses apretados y decidas a tiempo.",
@@ -86,9 +87,140 @@ const STARTS: Record<string, { title: string; why: string }> = {
   },
 };
 
-const TOTAL = QUESTIONS.length + 1;
+// En inglés: mismas preguntas; las ventas van en pesos con su equivalente aproximado en dólares.
+const QUESTIONS_EN: Question[] = [
+  {
+    key: "dolor",
+    q: "What worries you most today?",
+    options: [
+      { label: "I don't know if the money will last", line: "not knowing if the money will last", start: "caja" },
+      { label: "I sell well, but I don't see the profit", line: "selling well but not seeing the profit", start: "margen" },
+      { label: "I don't understand my financial statements", line: "not understanding the financial statements", start: "estados" },
+      { label: "I want to grow or open another location", line: "growing or opening another location", start: "plan" },
+      { label: "I'm going to look for investment or a loan", line: "looking for investment or a loan", start: "capital" },
+    ],
+  },
+  {
+    key: "hoy",
+    q: "How do you know how your company is doing today?",
+    options: [
+      { label: "I check the bank balance", line: "the bank balance" },
+      { label: "My accountant sends me reports", line: "the accountant's reports" },
+      { label: "I have my own spreadsheet", line: "my own spreadsheet" },
+      { label: "I have dashboards and reports", line: "dashboards and reports" },
+    ],
+  },
+  {
+    key: "ventas",
+    q: "What are your company's annual sales?",
+    options: [
+      { label: "Under MX$10M (about US$500K)", line: "under MX$10M (about US$500K)" },
+      { label: "MX$10M to MX$50M (US$500K to 2.5M)", line: "MX$10M to MX$50M (US$500K to 2.5M)" },
+      { label: "MX$50M to MX$100M (US$2.5M to 5M)", line: "MX$50M to MX$100M (US$2.5M to 5M)" },
+      { label: "Over MX$100M (about US$5M)", line: "over MX$100M (about US$5M)" },
+    ],
+  },
+  {
+    key: "equipo",
+    q: "How many people work there?",
+    options: [
+      { label: "1 to 10", line: "1 to 10" },
+      { label: "11 to 50", line: "11 to 50" },
+      { label: "51 to 200", line: "51 to 200" },
+      { label: "More than 200", line: "more than 200" },
+    ],
+  },
+  {
+    key: "contador",
+    q: "Who handles your accounting?",
+    options: [
+      { label: "An in-house accountant", line: "in-house accountant" },
+      { label: "An outside accounting firm", line: "outside accounting firm" },
+      { label: "No one yet", line: "no one yet" },
+    ],
+  },
+];
 
-export function Diagnostic() {
+const STARTS_EN: Record<string, { title: string; why: string }> = {
+  caja: {
+    title: "Cash and cash forecast",
+    why: "We build a forecast for the coming weeks so you see tight months coming and decide in time.",
+  },
+  margen: {
+    title: "Margins and pricing",
+    why: "We look at which products, clients or locations make money and which ones eat it, so your sales turn into profit.",
+  },
+  estados: {
+    title: "Financial statements and close",
+    why: "We put your financial statements in order and walk you through them every month in plain words, so you know what's going on.",
+  },
+  plan: {
+    title: "Projections and budget",
+    why: "Before you grow, we project what it costs, what it brings in and when it pays off, so the decision comes from the numbers.",
+  },
+  capital: {
+    title: "Ready to raise capital",
+    why: "We get your model, metrics and information in order before you sit down with an investor or a bank.",
+  },
+};
+
+const T = {
+  es: {
+    questions: QUESTIONS_ES,
+    starts: STARTS_ES,
+    form: "Tu caso en un minuto",
+    done: "Listo",
+    count: (i: number, n: number) => `Pregunta ${i} de ${n}`,
+    who: "¿Con quién hablamos?",
+    hint: "Para saber a quién saludamos. Nada más.",
+    name: "Tu nombre",
+    company: "Tu empresa",
+    see: "Ver por dónde empezamos",
+    startK: "Empezaríamos por",
+    sendWa: "Mandar mi caso por WhatsApp",
+    sendMail: "Mandar mi caso por correo",
+    fine: "Es una primera idea. En la llamada lo vemos con calma.",
+    back: "Atrás",
+    reset: "Volver a empezar",
+    next: "Siguiente",
+    none: "sin respuesta",
+    hello: (name: string, company: string) =>
+      `Hola${name ? `, soy ${name}` : ""}${company ? ` de ${company}` : ""}. Hice el cuestionario de sipartners.com.mx (SIP Consulting).`,
+    startLine: (title: string) => `Empezaríamos por: ${title.toLowerCase()}.`,
+    rows: ["Lo que más me preocupa: ", "Hoy veo cómo va la empresa con: ", "Ventas al año: ", "Personas en la empresa: ", "Contabilidad: "],
+  },
+  en: {
+    questions: QUESTIONS_EN,
+    starts: STARTS_EN,
+    form: "Your case in a minute",
+    done: "Done",
+    count: (i: number, n: number) => `Question ${i} of ${n}`,
+    who: "Who are we talking to?",
+    hint: "So we know who to say hi to. That's all.",
+    name: "Your name",
+    company: "Your company",
+    see: "See where we'd start",
+    startK: "We'd start with",
+    sendWa: "Send my case on WhatsApp",
+    sendMail: "Send my case by email",
+    fine: "This is a first idea. We'll go over it calmly on the call.",
+    back: "Back",
+    reset: "Start over",
+    next: "Next",
+    none: "no answer",
+    hello: (name: string, company: string) =>
+      `Hi${name ? `, I'm ${name}` : ""}${company ? ` from ${company}` : ""}. I took the quiz on sipartners.com.mx (SIP Consulting).`,
+    startLine: (title: string) => `We'd start with: ${title.toLowerCase()}.`,
+    rows: ["What worries me most: ", "How I track the company today: ", "Annual sales: ", "People in the company: ", "Accounting: "],
+  },
+};
+
+const TOTAL = QUESTIONS_ES.length + 1;
+
+export function Diagnostic({ lang = "es" }: { lang?: Lang }) {
+  const t = T[lang];
+  const QUESTIONS = t.questions;
+  const STARTS = t.starts;
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, Option>>({});
   const [name, setName] = useState("");
@@ -111,15 +243,16 @@ export function Diagnostic() {
   };
 
   const start = STARTS[answers.dolor?.start ?? "estados"];
+  const R = t.rows;
   const lines = [
-    `Hola${name ? `, soy ${name}` : ""}${company ? ` de ${company}` : ""}. Hice el cuestionario de sipartners.com.mx (SIP Consulting).`,
-    `Empezaríamos por: ${start.title.toLowerCase()}.`,
+    t.hello(name, company),
+    t.startLine(start.title),
     "",
-    `Lo que más me preocupa: ${answers.dolor?.line ?? "sin respuesta"}`,
-    `Hoy veo cómo va la empresa con: ${answers.hoy?.line ?? "sin respuesta"}`,
-    `Ventas al año: ${answers.ventas?.line ?? "sin respuesta"}`,
-    `Personas en la empresa: ${answers.equipo?.line ?? "sin respuesta"}`,
-    `Contabilidad: ${answers.contador?.line ?? "sin respuesta"}`,
+    `${R[0]}${answers.dolor?.line ?? t.none}`,
+    `${R[1]}${answers.hoy?.line ?? t.none}`,
+    `${R[2]}${answers.ventas?.line ?? t.none}`,
+    `${R[3]}${answers.equipo?.line ?? t.none}`,
+    `${R[4]}${answers.contador?.line ?? t.none}`,
   ];
 
   const reset = () => {
@@ -137,7 +270,7 @@ export function Diagnostic() {
     <form
       ref={card}
       className="d-quiz"
-      aria-label="Tu caso en un minuto"
+      aria-label={t.form}
       noValidate
       onPointerDown={() => (byPointer.current = true)}
       onKeyDown={(e) => {
@@ -156,7 +289,7 @@ export function Diagnostic() {
         <i style={{ width: `${((done ? TOTAL : step + 1) / TOTAL) * 100}%` }} />
       </div>
       <p className="d-quiz__count" aria-live="polite">
-        {done ? "Listo" : `Pregunta ${step + 1} de ${TOTAL}`}
+        {done ? t.done : t.count(step + 1, TOTAL)}
       </p>
 
       {!done && current && (
@@ -180,42 +313,42 @@ export function Diagnostic() {
 
       {!done && !current && (
         <fieldset className="d-q">
-          <legend>¿Con quién hablamos?</legend>
-          <p className="d-q__hint">Para saber a quién saludamos. Nada más.</p>
-          <input className="d-q__text" aria-label="Tu nombre" autoComplete="given-name" maxLength={60} placeholder="Tu nombre" value={name} onChange={(e) => setName(e.target.value)} />
-          <input className="d-q__text" aria-label="Tu empresa" autoComplete="organization" maxLength={80} placeholder="Tu empresa" value={company} onChange={(e) => setCompany(e.target.value)} />
+          <legend>{t.who}</legend>
+          <p className="d-q__hint">{t.hint}</p>
+          <input className="d-q__text" aria-label={t.name} autoComplete="given-name" maxLength={60} placeholder={t.name} value={name} onChange={(e) => setName(e.target.value)} />
+          <input className="d-q__text" aria-label={t.company} autoComplete="organization" maxLength={80} placeholder={t.company} value={company} onChange={(e) => setCompany(e.target.value)} />
           <button type="submit" className="h-btn h-btn--solid d-q__go">
-            Ver por dónde empezamos
+            {t.see}
           </button>
         </fieldset>
       )}
 
       {done && (
         <div className="d-result" tabIndex={-1}>
-          <p className="d-result__k">Empezaríamos por</p>
+          <p className="d-result__k">{t.startK}</p>
           <h3>{start.title}</h3>
           <p>{start.why}</p>
-          <a className="h-btn h-btn--solid" {...contactLink(lines.join("\n"))}>
-            {WHATSAPP ? "Mandar mi caso por WhatsApp" : "Mandar mi caso por correo"}
+          <a className="h-btn h-btn--solid" {...contactLink(lines.join("\n"), lang)}>
+            {WHATSAPP ? t.sendWa : t.sendMail}
           </a>
-          <p className="d-result__fine">Es una primera idea. En la llamada lo vemos con calma.</p>
+          <p className="d-result__fine">{t.fine}</p>
         </div>
       )}
 
       <div className="d-quiz__nav">
         {!done && step > 0 && (
           <button type="button" className="d-quiz__back" onClick={() => setStep((s) => s - 1)}>
-            Atrás
+            {t.back}
           </button>
         )}
         {done && (
           <button type="button" className="d-quiz__back" onClick={reset}>
-            Volver a empezar
+            {t.reset}
           </button>
         )}
         {!done && current && (
           <button type="button" className="d-quiz__next" disabled={!answered} onClick={() => setStep((s) => s + 1)}>
-            Siguiente
+            {t.next}
           </button>
         )}
       </div>

@@ -250,3 +250,15 @@ body.v2[data-brand="wealth"] .h-close .h-quote{font-size:clamp(34px,4vw,56px)}
   body.v2[data-brand="wealth"] .h-service+.h-service{padding:28px 0 0;border-left:0}
   body.v2[data-brand="wealth"] .h-services__grid{gap:40px}
 }
+
+/* language switch: ES | EN next to the menu; stays visible on phones */
+.topbar__lang{display:flex;gap:2px;margin-left:-16px;font-size:13px;font-weight:600;letter-spacing:.04em}
+.topbar__lang a,.topbar__lang span{padding:6px 10px;border-radius:999px;color:var(--fg-muted);transition:color .2s,background-color .2s}
+.topbar__lang a:hover{color:var(--fg)}
+.topbar__lang [aria-current]{background:rgba(255,255,255,.08);color:var(--fg)}
+@media (max-width:900px){
+  .topbar__lang{margin-left:auto}
+  .topbar__lang ~ .nav-toggle,.topbar__lang ~ .topbar-menu{margin-left:0}
+}
+/* on small phones only the other language shows, so the brand name stays on one line */
+@media (max-width:440px){.topbar__lang [aria-current]{display:none}.topbar__lang a{border:1px solid var(--line)}}

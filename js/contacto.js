@@ -3,9 +3,38 @@
 // Inversiones (inicio, SIP, SIP Wealth) y Consulting contestan en números distintos.
 // El de Consulting es el mismo que WHATSAPP en src/lib/contact.ts: cambiar los dos juntos.
 // Si un número queda vacío, sus botones abren un correo con el mismo mensaje ya escrito.
+// Las páginas en inglés (/en/) usan los mismos números; los textos salen de T.en.
 (function(){
   var WHATSAPP = { invest: '525515743461', consulting: '529982140221' };
   var EMAIL = { invest: 'contacto@sipartners.com.mx', consulting: 'consulting@sipartners.com.mx' };
+  var EN = document.documentElement.lang.indexOf('en') === 0;
+  var T = EN ? {
+    subject: 'Contact from sipartners.com.mx',
+    hello: 'Hi, I found you on sipartners.com.mx',
+    and: ' and ',
+    stage: 'Stage: ',
+    need: 'What my company needs most: ',
+    revenue: 'Annual revenue: ',
+    talk: "I'd like to talk with you.",
+    viaWa: 'Continue on WhatsApp',
+    viaMail: 'Send by email',
+    pick: "Pick an option and we'll tell you which team will help you.",
+    served: 'You will work with ',
+    units: { sip: ['SIP', 'sip.html'], wealth: ['SIP Wealth', 'sip-wealth.html'], consulting: ['SIP Consulting', '../consulting/en'] }
+  } : {
+    subject: 'Contacto desde sipartners.com.mx',
+    hello: 'Hola, vengo de sipartners.com.mx',
+    and: ' y ',
+    stage: 'Etapa: ',
+    need: 'Lo que más urge en la empresa: ',
+    revenue: 'Facturación anual: ',
+    talk: 'Me gustaría platicar con ustedes.',
+    viaWa: 'Continuar en WhatsApp',
+    viaMail: 'Enviar por correo',
+    pick: 'Elige una opción y te decimos qué equipo te atiende.',
+    served: 'Te atiende ',
+    units: { sip: ['SIP', 'sip.html'], wealth: ['SIP Wealth', 'sip-wealth.html'], consulting: ['SIP Consulting', 'consulting/'] }
+  };
 
   var point = function(a, message, unit){
     var number = WHATSAPP[unit];
@@ -13,7 +42,7 @@
       a.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
       a.target = '_blank'; a.rel = 'noopener';
     } else {
-      a.href = 'mailto:' + EMAIL[unit] + '?subject=' + encodeURIComponent('Contacto desde sipartners.com.mx') +
+      a.href = 'mailto:' + EMAIL[unit] + '?subject=' + encodeURIComponent(T.subject) +
         '&body=' + encodeURIComponent(message);
       a.removeAttribute('target');
     }
@@ -30,11 +59,7 @@
   if (!form) return;
   var go = document.getElementById('qualGo');
   var route = document.getElementById('qualRoute');
-  var UNITS = {
-    sip: ['SIP', 'sip.html'],
-    wealth: ['SIP Wealth', 'sip-wealth.html'],
-    consulting: ['SIP Consulting', 'consulting/']
-  };
+  var UNITS = T.units;
   var value = function(name){ var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el : null; };
 
   var sync = function(){
@@ -52,21 +77,21 @@
     if (who === 'empresa' || who === 'ambos') units.push('consulting');
     var names = units.map(function(u){ return UNITS[u][0]; });
 
-    var lines = ['Hola, vengo de sipartners.com.mx' + (names.length ? ' (' + names.join(' y ') + ')' : '') + '.'];
+    var lines = [T.hello + (names.length ? ' (' + names.join(T.and) + ')' : '') + '.'];
     if (para) lines.push(para.dataset.line);
-    if (etapa) lines.push('Etapa: ' + etapa.dataset.line + '.');
-    if (necesidad) lines.push('Lo que más urge en la empresa: ' + necesidad.dataset.line + '.');
-    if (facturacion) lines.push('Facturación anual: ' + facturacion.dataset.line + '.');
-    if (lines.length === 1) lines.push('Me gustaría platicar con ustedes.');
+    if (etapa) lines.push(T.stage + etapa.dataset.line + '.');
+    if (necesidad) lines.push(T.need + necesidad.dataset.line + '.');
+    if (facturacion) lines.push(T.revenue + facturacion.dataset.line + '.');
+    if (lines.length === 1) lines.push(T.talk);
 
     // Solo empresa va a Consulting; persona y ambos los abre inversiones.
     var viaWhatsApp = point(go, lines.join(' '), who === 'empresa' ? 'consulting' : 'invest');
-    go.textContent = viaWhatsApp ? 'Continuar en WhatsApp' : 'Enviar por correo';
+    go.textContent = viaWhatsApp ? T.viaWa : T.viaMail;
 
-    if (!units.length){ route.textContent = 'Elige una opción y te decimos qué equipo te atiende.'; return; }
-    route.innerHTML = 'Te atiende ' + units.map(function(u){
+    if (!units.length){ route.textContent = T.pick; return; }
+    route.innerHTML = T.served + units.map(function(u){
       return '<a href="' + UNITS[u][1] + '">' + UNITS[u][0] + '</a>';
-    }).join(' y ') + '.';
+    }).join(T.and) + '.';
   };
   form.addEventListener('change', sync);
   form.addEventListener('submit', function(e){ e.preventDefault(); });

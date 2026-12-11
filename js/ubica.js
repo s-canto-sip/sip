@@ -14,8 +14,41 @@
   var go = document.getElementById('quizGo');
   var current = 0;
 
-  var LEVELS = ['', 'fondo de emergencia', 'fondo para el retiro', 'activos reales', 'patrimonio en dólares'];
   var ROMAN = ['', 'I', 'II', 'III', 'IV'];
+  // Textos en español y en inglés (/en/sip.html usa el mismo cuestionario).
+  var EN = document.documentElement.lang.indexOf('en') === 0;
+  var T = EN ? {
+    levels: ['', 'emergency fund', 'retirement fund', 'real assets', 'wealth in US dollars'],
+    count: function(i, n){ return 'Question ' + i + ' of ' + n; },
+    done: 'Done',
+    start: function(r, l){ return "You'd start at level " + r + ': ' + l + '.'; },
+    why1meta: function(you){ return 'You want to ' + you + '. Before that, we build your emergency fund, so whatever you invest later can stay invested.'; },
+    why1: 'We start by saving 6 to 12 months of your expenses, at your own pace, so a surprise never forces you to borrow.',
+    why2: 'With your fund in place, the next step is your retirement: a plan that also comes with a tax benefit.',
+    why3: 'With your fund in place, you can get into real estate with amounts that fit you.',
+    why4long: 'With your fund in place and a long time horizon, you can hold part of your money in US dollars.',
+    why4: "With your fund in place, you can hold part of your money in US dollars. This level is for money you won't need for 5 years or more; we'll see on our call if that's your case.",
+    hello: function(name){ return 'Hi' + (name ? ", I'm " + name : '') + '. I took the quiz on sipartners.com.mx (SIP).'; },
+    result: 'Result: level ',
+    rows: ['Emergency fund: ', 'Monthly income: ', 'Monthly expenses: ', 'Goal: ', 'Time horizon: ', 'Invested before: '],
+    none: 'no answer'
+  } : {
+    levels: ['', 'fondo de emergencia', 'fondo para el retiro', 'activos reales', 'patrimonio en dólares'],
+    count: function(i, n){ return 'Pregunta ' + i + ' de ' + n; },
+    done: 'Listo',
+    start: function(r, l){ return 'Empezarías en el nivel ' + r + ': ' + l + '.'; },
+    why1meta: function(you){ return 'Quieres ' + you + '. Antes de eso armamos tu fondo de emergencia: así lo que inviertas después se puede quedar invertido.'; },
+    why1: 'Empezamos por juntar de 6 a 12 meses de tus gastos, a tu ritmo, para que un imprevisto no te obligue a pedir prestado.',
+    why2: 'Con tu fondo listo, el siguiente paso es tu retiro: un plan que además tiene beneficio fiscal.',
+    why3: 'Con tu fondo listo, puedes entrar a bienes raíces con montos que se ajustan a ti.',
+    why4long: 'Con tu fondo listo y un plazo largo, puedes tener una parte de tu dinero en dólares.',
+    why4: 'Con tu fondo listo, puedes tener una parte de tu dinero en dólares. Este nivel es para dinero que no vas a necesitar en 5 años o más; en la plática vemos si es tu caso.',
+    hello: function(name){ return 'Hola' + (name ? ', soy ' + name : '') + '. Hice el cuestionario de sipartners.com.mx (SIP).'; },
+    result: 'Resultado: nivel ',
+    rows: ['Fondo de emergencia: ', 'Ingresos al mes: ', 'Gastos al mes: ', 'Meta: ', 'Plazo: ', 'He invertido antes: '],
+    none: 'sin respuesta'
+  };
+  var LEVELS = T.levels;
 
   var picked = function(name){ return form.querySelector('input[name="' + name + '"]:checked'); };
   var label = function(input){ return input ? input.parentNode.textContent.trim() : ''; };
@@ -25,7 +58,7 @@
     steps.forEach(function(s, j){ s.hidden = j !== i; });
     result.hidden = true;
     bar.style.width = ((i + 1) / steps.length * 100) + '%';
-    count.textContent = 'Pregunta ' + (i + 1) + ' de ' + steps.length;
+    count.textContent = T.count(i + 1, steps.length);
     back.hidden = i === 0;
     reset.hidden = true;
     // la última pregunta (nombre) se manda con su propio botón
@@ -48,15 +81,12 @@
     var meta = picked('meta');
     var largo = picked('plazo') && picked('plazo').value === 'largo';
     if (level === 1){
-      if (meta && Number(meta.value) >= 2)
-        return 'Quieres ' + meta.dataset.you + '. Antes de eso armamos tu fondo de emergencia: así lo que inviertas después se puede quedar invertido.';
-      return 'Empezamos por juntar de 6 a 12 meses de tus gastos, a tu ritmo, para que un imprevisto no te obligue a pedir prestado.';
+      if (meta && Number(meta.value) >= 2) return T.why1meta(meta.dataset.you);
+      return T.why1;
     }
-    if (level === 2) return 'Con tu fondo listo, el siguiente paso es tu retiro: un plan que además tiene beneficio fiscal.';
-    if (level === 3) return 'Con tu fondo listo, puedes entrar a bienes raíces con montos que se ajustan a ti.';
-    return largo
-      ? 'Con tu fondo listo y un plazo largo, puedes tener una parte de tu dinero en dólares.'
-      : 'Con tu fondo listo, puedes tener una parte de tu dinero en dólares. Este nivel es para dinero que no vas a necesitar en 5 años o más; en la plática vemos si es tu caso.';
+    if (level === 2) return T.why2;
+    if (level === 3) return T.why3;
+    return largo ? T.why4long : T.why4;
   };
 
   var finish = function(){
@@ -64,25 +94,26 @@
     var name = form.nombre.value.trim();
     steps.forEach(function(s){ s.hidden = true; });
     bar.style.width = '100%';
-    count.textContent = 'Listo';
+    count.textContent = T.done;
     back.hidden = true;
     next.hidden = true;
     reset.hidden = false;
 
-    document.getElementById('quizLevel').textContent = 'Empezarías en el nivel ' + ROMAN[level] + ': ' + LEVELS[level] + '.';
+    document.getElementById('quizLevel').textContent = T.start(ROMAN[level], LEVELS[level]);
     document.getElementById('quizWhy').textContent = why(level);
     document.getElementById('quizWealth').hidden = !(picked('fondo') && picked('fondo').value === 'si' && picked('ingresos') && picked('ingresos').value === 'Más de $100,000');
 
+    var R = T.rows, none = T.none;
     var lines = [
-      'Hola' + (name ? ', soy ' + name : '') + '. Hice el cuestionario de sipartners.com.mx (SIP).',
-      'Resultado: nivel ' + ROMAN[level] + ' (' + LEVELS[level] + ').',
+      T.hello(name),
+      T.result + ROMAN[level] + ' (' + LEVELS[level] + ').',
       '',
-      'Fondo de emergencia: ' + (label(picked('fondo')) || 'sin respuesta'),
-      'Ingresos al mes: ' + (label(picked('ingresos')) || 'sin respuesta'),
-      'Gastos al mes: ' + (label(picked('gastos')) || 'sin respuesta'),
-      'Meta: ' + (picked('meta') ? picked('meta').dataset.text : 'sin respuesta'),
-      'Plazo: ' + (picked('plazo') ? picked('plazo').dataset.text : 'sin respuesta'),
-      'He invertido antes: ' + (picked('antes') ? picked('antes').value : 'sin respuesta')
+      R[0] + (label(picked('fondo')) || none),
+      R[1] + (label(picked('ingresos')) || none),
+      R[2] + (label(picked('gastos')) || none),
+      R[3] + (picked('meta') ? picked('meta').dataset.text : none),
+      R[4] + (picked('plazo') ? picked('plazo').dataset.text : none),
+      R[5] + (picked('antes') ? picked('antes').value : none)
     ];
     go.dataset.wa = lines.join('\n');
     if (window.sipContact) window.sipContact(go);

@@ -1,7 +1,11 @@
 
+import type { Lang } from "@/lib/i18n";
+
 const CASH_PATH = "M0,128 C50,116 80,122 120,90 C160,58 195,70 240,26";
 
-export const serviceCards: { title: string; body: string; tag?: string; cta?: string; art: React.ReactNode }[] = [
+type Card = { title: string; body: string; tag?: string; cta?: string; art: React.ReactNode };
+
+export const serviceCards: Card[] = [
   {
     title: "Efectivo y pronóstico de caja",
     body: "Visibilidad de tu caja con anticipación y un pronóstico que se mantiene vivo.",
@@ -84,3 +88,18 @@ export const serviceCards: { title: string; body: string; tag?: string; cta?: st
     ),
   },
 ];
+
+// Mismas tarjetas y dibujos; solo cambian título y texto.
+const EN_TEXT: [string, string][] = [
+  ["Cash and cash forecast", "See your cash ahead of time, with a forecast that stays up to date."],
+  ["Margins and pricing", "Discipline on margins and pricing. What makes money and what leaks it."],
+  ["Financial statements and close", "Financial statements that make sense, ready every month for you and your partners."],
+  ["Ready to raise", "Model, metrics and data room in order before you look for capital."],
+  ["Projections and budget", "The model and scenarios that turn your strategy into numbers."],
+  ["Is your case different?", "We define the scope around your stage."],
+];
+
+export const SERVICE_CARDS: Record<Lang, Card[]> = {
+  es: serviceCards,
+  en: serviceCards.map((c, i) => ({ ...c, title: EN_TEXT[i][0], body: EN_TEXT[i][1], cta: c.cta ? "Let's talk" : undefined })),
+};
