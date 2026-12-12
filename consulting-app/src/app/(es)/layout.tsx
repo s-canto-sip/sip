@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { jbMono, urbanist } from "@/lib/fonts";
 import { PAGE_URLS, SITE_URL } from "@/lib/i18n";
 import "../globals.css";
@@ -52,6 +53,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es" className={`${jbMono.variable} ${urbanist.variable}`}>
       <body className="v2" data-brand="consulting">
         {children}
+        {/* Medición: el mismo archivo que el sitio principal (ver js/medicion.js) */}
+        <Script src="/js/medicion.js" strategy="afterInteractive" />
       </body>
     </html>
   );

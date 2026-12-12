@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { WHATSAPP, contactLink } from "@/lib/contact";
+import { track } from "@/lib/track";
 import type { Lang } from "@/lib/i18n";
 
 // "Tu caso en un minuto": la misma mecánica que "Ubica tu nivel" en la página de SIP.
@@ -227,6 +228,7 @@ export function Diagnostic({ lang = "es" }: { lang?: Lang }) {
   const [company, setCompany] = useState("");
   const [done, setDone] = useState(false);
   const byPointer = useRef(false);
+  const started = useRef(false); // para medir solo la primera respuesta
   const card = useRef<HTMLFormElement>(null);
 
   // al cambiar de pregunta, el foco va a su primera opción (o a la elegida)
@@ -238,6 +240,10 @@ export function Diagnostic({ lang = "es" }: { lang?: Lang }) {
 
   const pick = (key: string, o: Option, i: number) => {
     setAnswers((a) => ({ ...a, [key]: o }));
+    if (!started.current) {
+      started.current = true;
+      track("cuestionario_inicio", { cuestionario: "diagnostico_consulting" });
+    }
     if (!byPointer.current) return;
     setTimeout(() => setStep((s) => (s === i ? i + 1 : s)), 220);
   };
@@ -283,6 +289,7 @@ export function Diagnostic({ lang = "es" }: { lang?: Lang }) {
       onSubmit={(e) => {
         e.preventDefault();
         setDone(true);
+        track("cuestionario_fin", { cuestionario: "diagnostico_consulting", resultado: answers.dolor?.start ?? "estados" });
       }}
     >
       <div className="d-quiz__bar" aria-hidden="true">

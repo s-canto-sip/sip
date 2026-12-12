@@ -122,11 +122,13 @@
     if (window.sipShowLevel) window.sipShowLevel(level);
     result.hidden = false;
     result.focus({ preventScroll: true });
+    if (window.sipTrack) window.sipTrack('cuestionario_fin', { cuestionario: 'nivel_sip', resultado: 'nivel_' + level });
   };
 
   // con el dedo o el mouse, elegir una opción avanza sola; con teclado las flechas solo
   // cambian la opción y se avanza con "Siguiente" o Enter, para no saltarse preguntas
   var byPointer = false;
+  var started = false; // para medir solo la primera respuesta
   form.addEventListener('pointerdown', function(){ byPointer = true; });
   form.addEventListener('keydown', function(e){
     byPointer = false;
@@ -134,6 +136,7 @@
   });
   form.addEventListener('change', function(e){
     if (e.target.type !== 'radio') return;
+    if (!started && window.sipTrack){ started = true; window.sipTrack('cuestionario_inicio', { cuestionario: 'nivel_sip' }); }
     var i = steps.indexOf(e.target.closest('.s-q'));
     next.disabled = false;
     if (!byPointer) return;
