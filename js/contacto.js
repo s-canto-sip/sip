@@ -93,7 +93,11 @@
       return '<a href="' + UNITS[u][1] + '">' + UNITS[u][0] + '</a>';
     }).join(T.and) + '.';
   };
-  form.addEventListener('change', sync);
+  var started = false; // para medir solo la primera respuesta
+  form.addEventListener('change', function(){
+    if (!started && window.sipTrack){ started = true; window.sipTrack('cuestionario_inicio', { cuestionario: 'calificador_inicio' }); }
+    sync();
+  });
   form.addEventListener('submit', function(e){ e.preventDefault(); });
   sync();
 })();
